@@ -1,33 +1,20 @@
 # Insurance Settlement Workflow
 
+[Workflow](./about/settlement-workflow.md)
+
+[Diagrams](./diagrams/)
+
 # Insurance Settlement Breakdown
 
-# Existing System/Component Analysis
+[Workflow](./about/settlement-breakdown.md)
 
-## 1. Policy System (Policy Engine)
+[Diagrams](./diagrams/system-breakdown/)
 
-### Type 
+# Notes
 
-    - COBOL on Mainframe
-    - DB: Not confirmed 
-        - DB2/IMS/VSam inferred from common mainframe systems implementation
+The source files for the diagrams have also been attached with the .excalidraw extension & can be opened in https://excalidraw.com/
 
-### Reference
 
-    - https://sapiens.com/resources/blog/insurance-policy-administration-guide/
 
-### Existing
 
-    - Policy Data stored on Mainframe
-    - Nigtly Batch ETL Jobs to send policy details to Claims Core DB
-
-### Proposed
-
-    - Retain Existing mechanism
-    - Add Change Data Capture mechanism & publish an event to MQ when a policy has changed 
-    - A new service in Claims Core will read from the MQ & add entry to Redis in-memory key/value store
-    - The Redis store will be cleared after nightly ETL job is run
-    
-    - Reasoning:
-        - Same Day Settlement will be rejected for policies which have the policy id in the Redis store
 
